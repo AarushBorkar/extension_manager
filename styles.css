@@ -41,6 +41,11 @@
   --shadow-lg: 0 24px 60px rgba(23, 38, 68, 0.12);
   --shadow-md: 0 12px 30px rgba(33, 55, 94, 0.08);
   --shadow-sm: 0 8px 18px rgba(50, 70, 110, 0.06);
+  --brand-width: 11.1875rem;
+  --toggle-width: 3rem;
+  --toggle-height: 1.7rem;
+  --toggle-padding: 0.18rem;
+  --toggle-thumb-size: 1.22rem;
   --radius-xl: 1.5rem;
   --radius-lg: 1.2rem;
   --radius-md: 1rem;
@@ -157,7 +162,7 @@ button:focus-visible {
 }
 
 .brand {
-  width: 179px;
+  width: min(var(--brand-width), 56vw);
   max-width: 56vw;
 }
 
@@ -219,11 +224,26 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+.filters-nav {
+  width: fit-content;
+  max-width: 100%;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  color: var(--text-faint);
+  font-weight: 500;
 }
 
 .filter-chip {
@@ -328,9 +348,9 @@ button:focus-visible {
 }
 
 .toggle {
-  width: 3rem;
-  height: 1.7rem;
-  padding: 0.18rem;
+  width: var(--toggle-width);
+  height: var(--toggle-height);
+  padding: var(--toggle-padding);
   border-radius: 999px;
   background: var(--toggle-track);
   border: 1px solid transparent;
@@ -349,8 +369,8 @@ button:focus-visible {
 }
 
 .toggle__thumb {
-  width: 1.22rem;
-  height: 1.22rem;
+  width: var(--toggle-thumb-size);
+  height: var(--toggle-thumb-size);
   border-radius: 50%;
   background: var(--toggle-thumb);
   box-shadow: 0 2px 8px rgba(8, 14, 33, 0.18);
@@ -359,7 +379,7 @@ button:focus-visible {
 }
 
 .toggle[aria-checked="true"] .toggle__thumb {
-  transform: translateX(1.24rem);
+  transform: translateX(calc(var(--toggle-width) - var(--toggle-thumb-size) - (var(--toggle-padding) * 2)));
 }
 
 .empty-state {
@@ -368,7 +388,8 @@ button:focus-visible {
   border-radius: var(--radius-lg);
 }
 
-.empty-state h2 {
+.empty-state h2,
+.empty-state h3 {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
 }

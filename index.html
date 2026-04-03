@@ -10,7 +10,7 @@
       const savedTheme = localStorage.getItem("study-extensions-theme");
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
-    } catch (error) {
+    } catch {
       document.documentElement.dataset.theme = "light";
     }
   </script>
@@ -24,7 +24,13 @@
   <div class="app-shell">
     <header class="topbar surface">
       <img class="brand" src="./assets/images/logo.svg" alt="Extensions">
-      <button class="theme-toggle icon-button" id="themeToggle" type="button" aria-label="Switch color theme">
+      <button
+        class="theme-toggle icon-button"
+        id="themeToggle"
+        type="button"
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
         <img id="themeIcon" src="./assets/images/icon-moon.svg" alt="">
       </button>
     </header>
@@ -39,17 +45,26 @@
           </p>
         </div>
 
-        <div class="filters" role="toolbar" aria-label="Filter extensions">
-          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-chip" type="button" data-filter="active" aria-pressed="false">Active</button>
-          <button class="filter-chip" type="button" data-filter="inactive" aria-pressed="false">Inactive</button>
-        </div>
+        <nav class="filters-nav" aria-label="Extension filters">
+          <ul class="filters" role="list">
+            <li>
+              <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            </li>
+            <li>
+              <button class="filter-chip" type="button" data-filter="active" aria-pressed="false">Active</button>
+            </li>
+            <li>
+              <button class="filter-chip" type="button" data-filter="inactive" aria-pressed="false">Inactive</button>
+            </li>
+          </ul>
+        </nav>
       </section>
 
-      <section>
+      <section class="extensions-section" aria-labelledby="extensionsSectionTitle">
+        <h2 class="section-title" id="extensionsSectionTitle">Student extension dashboard</h2>
         <div class="extensions-grid" id="extensionsGrid"></div>
         <div class="empty-state surface" id="emptyState" hidden>
-          <h2>No extensions here yet</h2>
+          <h3>No extensions here yet</h3>
           <p>Try switching filters or re-enabling a tool you paused earlier.</p>
         </div>
       </section>

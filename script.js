@@ -107,47 +107,60 @@ const themeIcon = document.querySelector("#themeIcon");
 applyTheme(state.theme);
 render();
 
-filters.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-filter]");
+if (filters) {
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
 
-  if (!button) {
-    return;
-  }
+    if (!button) {
+      return;
+    }
 
-  state.filter = button.dataset.filter;
-  updateFilterButtons();
-  render();
-});
+    state.filter = button.dataset.filter;
+    updateFilterButtons();
+    render();
+  });
+}
 
-grid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-action]");
+if (grid) {
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-action]");
 
-  if (!button) {
-    return;
-  }
+    if (!button) {
+      return;
+    }
 
-  const { action, id } = button.dataset;
+    const { action, id } = button.dataset;
 
-  if (action === "remove") {
-    removeExtension(id);
-    return;
-  }
+    if (action === "remove") {
+      removeExtension(id);
+      return;
+    }
 
-  if (action === "toggle") {
-    toggleExtension(id);
-  }
-});
+    if (action === "toggle") {
+      toggleExtension(id);
+    }
+  });
+}
 
-themeToggle.addEventListener("click", () => {
-  state.theme = state.theme === "light" ? "dark" : "light";
-  applyTheme(state.theme);
-});
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    applyTheme(state.theme);
+  });
+}
 
 function render() {
+  if (!grid) {
+    return;
+  }
+
   const visibleExtensions = getVisibleExtensions();
 
   grid.innerHTML = visibleExtensions.map(createCardMarkup).join("");
-  emptyState.hidden = visibleExtensions.length !== 0;
+
+  if (emptyState) {
+    emptyState.hidden = visibleExtensions.length !== 0;
+  }
 }
 
 function getVisibleExtensions() {
@@ -183,7 +196,13 @@ function createCardMarkup(extension) {
       </div>
 
       <div class="extension-card__footer">
-        <button class="ghost-button" type="button" data-action="remove" data-id="${extension.id}">
+        <button
+          class="ghost-button"
+          type="button"
+          aria-label="Remove ${extension.name}"
+          data-action="remove"
+          data-id="${extension.id}"
+        >
           Remove
         </button>
 
@@ -204,6 +223,10 @@ function createCardMarkup(extension) {
 }
 
 function updateFilterButtons() {
+  if (!filters) {
+    return;
+  }
+
   const buttons = filters.querySelectorAll("[data-filter]");
 
   buttons.forEach((button) => {
@@ -221,7 +244,11 @@ function toggleExtension(id) {
   }
 
   extension.isActive = !extension.isActive;
-  announcer.textContent = `${extension.name} ${extension.isActive ? "activated" : "deactivated"}.`;
+
+  if (announcer) {
+    announcer.textContent = `${extension.name} ${extension.isActive ? "activated" : "deactivated"}.`;
+  }
+
   render();
 }
 
@@ -233,21 +260,31 @@ function removeExtension(id) {
   }
 
   state.extensions = state.extensions.filter((item) => item.id !== id);
-  announcer.textContent = `${extension.name} removed from your extensions list.`;
+
+  if (announcer) {
+    announcer.textContent = `${extension.name} removed from your extensions list.`;
+  }
+
   render();
 }
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeIcon.src = theme === "dark" ? "./assets/images/icon-sun.svg" : "./assets/images/icon-moon.svg";
-  themeToggle.setAttribute(
-    "aria-label",
-    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
-  );
+
+  if (themeIcon) {
+    themeIcon.src = theme === "dark" ? "./assets/images/icon-sun.svg" : "./assets/images/icon-moon.svg";
+  }
+
+  if (themeToggle) {
+    const isDarkTheme = theme === "dark";
+
+    themeToggle.setAttribute("aria-label", isDarkTheme ? "Switch to light theme" : "Switch to dark theme");
+    themeToggle.setAttribute("aria-pressed", String(isDarkTheme));
+  }
 
   try {
     localStorage.setItem("study-extensions-theme", theme);
-  } catch (error) {
+  } catch {
     // Theme persistence is optional when storage is unavailable.
   }
 }
@@ -259,7 +296,7 @@ function getInitialTheme() {
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
     }
-  } catch (error) {
+  } catch {
     // Ignore storage issues and fall back to system preference.
   }
 

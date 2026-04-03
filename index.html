@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Study Extensions Manager</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("study-extensions-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    } catch (error) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+  <link rel="preload" href="./assets/fonts/static/NotoSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/static/NotoSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/static/NotoSans-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar surface">
+      <img class="brand" src="./assets/images/logo.svg" alt="Extensions">
+      <button class="theme-toggle icon-button" id="themeToggle" type="button" aria-label="Switch color theme">
+        <img id="themeIcon" src="./assets/images/icon-moon.svg" alt="">
+      </button>
+    </header>
+
+    <main class="app">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">Built for computer science undergrads</p>
+          <h1>Extensions List</h1>
+          <p class="hero__copy">
+            A calm browser workspace for lecture notes, coding rounds, research tabs, and debugging sessions.
+          </p>
+        </div>
+
+        <div class="filters" role="toolbar" aria-label="Filter extensions">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-chip" type="button" data-filter="inactive" aria-pressed="false">Inactive</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="extensions-grid" id="extensionsGrid"></div>
+        <div class="empty-state surface" id="emptyState" hidden>
+          <h2>No extensions here yet</h2>
+          <p>Try switching filters or re-enabling a tool you paused earlier.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+</body>
+</html>
